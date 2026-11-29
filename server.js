@@ -15,9 +15,9 @@ app.use(express.static("public"));
 app.post("/api/chat", async(req, res) => {
     const question = req.body.question;
 
-    if(!question || !question.trim()){
+    if(typeof question !== "string" || !question.trim()){
         return res.status(400).json({
-            error: "Question is required."
+            error: "Question is required and question must be non empty string"
         })
     }  
 

@@ -1144,17 +1144,12 @@ body {
 /* 07. CHAT BOX */
 
 #chat-box {
-    flex: 1;
-    min-height: 150px;
+    
 
     display: flex;
     flex-direction: column;
     gap: 22px;
-
-    padding: 10px 3px 25px;
-
-    overflow-y: auto;
-    scroll-behavior: smooth;
+    width: 100%;
 }
 
 #chat-box:empty::before {
@@ -1185,8 +1180,11 @@ body {
 /* 08. MESSAGE STYLES */
 
 .message {
+    display: block;
+    width: fit-content;
     max-width: 75%;
     padding: 16px 20px;
+    border-radius: 12px;
 
     font-size: 13px;
     line-height: 1.9;

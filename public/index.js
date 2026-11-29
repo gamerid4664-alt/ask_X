@@ -5,12 +5,28 @@ const userInput = document.getElementById("user-input")
 const chatbox = document.getElementById("chat-box")
 
 
+function addMessage(text, classname) {
+        const message = document.createElement("div");
+
+        message.classList.add("message", classname);
+        message.textContent = text;
+
+        chatbox.append(message);
+        chatbox.scrollTop = chatbox.scrollHeight;
+    }
+
+
+
 chatForm.addEventListener('submit', function(event){
     event.preventDefault();
-    const question = userInput.value
+    
+    const question = userInput.value.trim();
 
-    //console.log(question)
-    chatbox.textContent = `you : ${question}`
+    if (!question) return;
+
+    addMessage(question, "user-message");
+    userInput.value = "";
+
 
 
     fetch("/api/chat",{            // fetch send a request to your express endpoint
@@ -30,17 +46,15 @@ chatForm.addEventListener('submit', function(event){
     })
     .then( data =>{
         const answer = data.answer
-        
-        const aiMessage = document.createElement("div")
-        aiMessage.classList.add("message", "ai-message")
-        aiMessage.textContent = answer
-
-        chatbox.append(aiMessage)
-        chatbox.scrollTop = chatbox.scrollHeight
+        addMessage(answer, "ai-message");
 
     })
     .catch(error => {
         console.error("Failed to fetch chat response:", error)
+        addMessage(
+            "Sorry, something went wrong. Please try again.",
+            "ai-message"
+        )
 });
     
 })
